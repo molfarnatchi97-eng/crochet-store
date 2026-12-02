@@ -4,6 +4,7 @@
 {% endcomment %}
 
 <header class="site-header js-site-header">
+  {%- assign header_menu = linklists[section.settings.menu] | default: linklists['main-menu'] -%}
   <div class="container header-container">
     <!-- Logo -->
     <a href="/" class="logo-text">
@@ -13,10 +14,9 @@
       {{ shop.name | default: "MindFlow" }}
     </a>
 
-    <!-- Navigation Menu -->
-    <nav>
+    <!-- Desktop Navigation Menu -->
+    <nav class="desktop-nav" aria-label="Primary Navigation">
       <ul class="nav-menu">
-        {%- assign header_menu = linklists[section.settings.menu] | default: linklists['main-menu'] -%}
         {%- if header_menu != blank and header_menu.links.size > 0 -%}
           {%- for link in header_menu.links -%}
             <li>
@@ -33,7 +33,7 @@
       </ul>
     </nav>
 
-    <!-- Cart Actions -->
+    <!-- Cart & Mobile Menu Actions -->
     <div class="header-actions">
       <a href="/cart" class="cart-icon-wrapper" aria-label="Cart">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -43,8 +43,45 @@
         </svg>
         <span class="cart-count js-header-cart-count">0</span>
       </a>
+
+      <button type="button"
+              class="mobile-menu-toggle js-mobile-menu-toggle"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-nav-drawer">
+        <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
     </div>
   </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer js-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+    <div class="container">
+      <ul class="mobile-nav-list">
+        {%- if header_menu != blank and header_menu.links.size > 0 -%}
+          {%- for link in header_menu.links -%}
+            <li>
+              <a href="{{ link.url }}" class="mobile-nav-link{% if link.active %} active{% endif %}" {% if link.url contains 'build-a-bundle' %}style="color: var(--primary-accent); font-weight: 600;"{% endif %}>
+                {{ link.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- else -%}
+          <li><a href="/" class="mobile-nav-link">Home</a></li>
+          <li><a href="/collections/all-products" class="mobile-nav-link">Guides</a></li>
+          <li><a href="/pages/build-a-bundle" class="mobile-nav-link" style="color: var(--primary-accent); font-weight: 600;">Build a Bundle</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </nav>
 </header>
 
 {% schema %}

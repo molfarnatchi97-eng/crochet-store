@@ -4,6 +4,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initMobileMenu();
   initBuildABundle();
   initProductForm();
   initProductTabs();
@@ -337,6 +338,54 @@ function initThumbnailGallery() {
 }
 
 /* ==========================================================================
+   Mobile Navigation Menu
+   ========================================================================== */
+function initMobileMenu() {
+  const toggleBtn = document.querySelector('.js-mobile-menu-toggle');
+  const drawer = document.querySelector('.js-mobile-nav-drawer');
+  const header = document.querySelector('.js-site-header');
+
+  if (!toggleBtn || !drawer) return;
+
+  function setMenuState(isOpen) {
+    toggleBtn.classList.toggle('is-open', isOpen);
+    drawer.classList.toggle('is-open', isOpen);
+    toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    drawer.hidden = !isOpen;
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    const isOpen = !drawer.classList.contains('is-open');
+    setMenuState(isOpen);
+  });
+
+  drawer.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      setMenuState(false);
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+      setMenuState(false);
+      toggleBtn.focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (drawer.classList.contains('is-open') && header && !header.contains(e.target)) {
+      setMenuState(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768 && drawer.classList.contains('is-open')) {
+      setMenuState(false);
+    }
+  });
+}
+
+/* ==========================================================================
    Header Scroll State
    ========================================================================== */
 function initHeaderScroll() {
@@ -365,27 +414,33 @@ function showNotification(message, type = 'success') {
   if (!toast) {
     toast = document.createElement('div');
     toast.className = 'theme-toast';
-    // Style toast dynamically
-    Object.assign(toast.style, {
-      position: 'fixed',
-      bottom: '100px',
-      right: '24px',
-      padding: '16px 24px',
-      borderRadius: '8px',
-      color: '#2B2520',
-      zIndex: '1000',
-      boxShadow: '0 8px 30px rgba(0,0,0,0.12)',
-      fontWeight: '600',
-      fontSize: '0.95rem',
-      transform: 'translateY(150%)',
-      transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-      backdropFilter: 'blur(10px)',
-      webkitBackdropFilter: 'blur(10px)',
-      border: '1px solid rgba(255,255,255,0.3)',
-      maxWidth: '350px'
-    });
     document.body.appendChild(toast);
   }
+
+  const isMobile = window.innerWidth < 768;
+  const hasStickyCheckout = Boolean(document.querySelector('.js-bundle-checkout-bar'));
+
+  // Style toast dynamically (mobile-safe bounds)
+  Object.assign(toast.style, {
+    position: 'fixed',
+    bottom: isMobile && hasStickyCheckout ? '136px' : '100px',
+    right: isMobile ? '16px' : '24px',
+    left: isMobile ? '16px' : 'auto',
+    padding: isMobile ? '12px 16px' : '16px 24px',
+    borderRadius: '8px',
+    color: '#2B2520',
+    zIndex: '1000',
+    boxShadow: '0 8px 30px rgba(0,0,0,0.12)',
+    fontWeight: '600',
+    fontSize: '0.95rem',
+    transform: 'translateY(150%)',
+    transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+    backdropFilter: 'blur(10px)',
+    webkitBackdropFilter: 'blur(10px)',
+    border: '1px solid rgba(255,255,255,0.3)',
+    maxWidth: isMobile ? 'calc(100vw - 32px)' : '350px',
+    margin: isMobile ? '0 auto' : '0'
+  });
 
   // Set colors based on type
   if (type === 'success') {

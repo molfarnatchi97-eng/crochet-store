@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Self-Improvement Bundle | MindFlow Premium Theme Demo</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -51,8 +51,26 @@
             </svg>
             <span class="cart-count js-header-cart-count">0</span>
           </a>
+          <button type="button" class="mobile-menu-toggle js-mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <svg class="icon-hamburger" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+            <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
         </div>
       </div>
+      <nav id="mobile-nav-drawer" class="mobile-nav-drawer js-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+        <div class="container">
+          <ul class="mobile-nav-list">
+            <li><a href="demo-landing.html" class="mobile-nav-link" style="color: var(--primary-accent); font-weight: 600;">Home</a></li>
+            <li><a href="demo-product.html" class="mobile-nav-link">Guides</a></li>
+            <li><a href="demo-bundle.html" class="mobile-nav-link">Build a Bundle</a></li>
+            <li><a href="demo-landing.html" class="mobile-nav-link">Winter Sale</a></li>
+          </ul>
+        </div>
+      </nav>
     </header>
 
     <!-- Main Content: Bundle Landing wrapper -->
