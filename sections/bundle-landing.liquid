@@ -78,226 +78,26 @@
             <img src="{{ section.settings.hero_image | img_url: '800x600', crop: 'center' }}" 
                  alt="{{ section.settings.title | escape }}">
           {% else %}
-            {%- assign cover_1 = 'productivity_guide_cover.jpg' | asset_url -%}
-            {%- assign cover_2 = 'habit_tracker_cover.jpg' | asset_url -%}
-            {%- assign cover_3 = 'morning_routine_cover.jpg' | asset_url -%}
-            {%- assign cover_alt_1 = 'Deep Work & Mental Productivity Guide' -%}
-            {%- assign cover_alt_2 = 'Atomic Habits & Daily Systems Guide' -%}
-            {%- assign cover_alt_3 = 'Morning Clarity & Focus Blueprint' -%}
-            {%- if bundle_collection != blank and bundle_collection.products.size > 0 -%}
-              {%- assign img_idx = 0 -%}
-              {%- for prod in bundle_collection.products -%}
-                {%- if prod.featured_image != blank -%}
-                  {%- assign img_idx = img_idx | plus: 1 -%}
-                  {%- if img_idx == 1 -%}
-                    {%- assign cover_1 = prod.featured_image | img_url: '400x400', crop: 'center' -%}
-                    {%- assign cover_alt_1 = prod.title | escape -%}
-                  {%- elsif img_idx == 2 -%}
-                    {%- assign cover_2 = prod.featured_image | img_url: '400x400', crop: 'center' -%}
-                    {%- assign cover_alt_2 = prod.title | escape -%}
-                  {%- elsif img_idx == 3 -%}
-                    {%- assign cover_3 = prod.featured_image | img_url: '400x400', crop: 'center' -%}
-                    {%- assign cover_alt_3 = prod.title | escape -%}
-                    {%- break -%}
-                  {%- endif -%}
-                {%- endif -%}
-              {%- endfor -%}
-            {%- endif -%}
-
-            <style>
-              .hero-bundle-showcase {
-                background: linear-gradient(135deg, #FAEDCD 0%, #E8EAE6 100%);
-                border-radius: var(--radius-md);
-                padding: 22px;
-                display: flex;
-                flex-direction: column;
-                gap: 16px;
-                text-align: left;
-                min-width: 0;
-              }
-              .hero-showcase-top {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                flex-wrap: wrap;
-                gap: 8px;
-              }
-              .hero-showcase-pill {
-                display: inline-flex;
-                align-items: center;
-                padding: 4px 10px;
-                border-radius: 50px;
-                font-size: 0.78rem;
-                font-weight: 700;
-                letter-spacing: 0.04em;
-                text-transform: uppercase;
-                background: var(--success-light);
-                color: var(--success-color);
-                border: 1px solid rgba(91, 112, 101, 0.22);
-              }
-              .hero-showcase-price-tag {
-                font-weight: 800;
-                font-size: 0.95rem;
-                color: var(--primary-dark);
-                background: rgba(255, 255, 255, 0.85);
-                padding: 4px 12px;
-                border-radius: 50px;
-                border: 1px solid rgba(212, 163, 115, 0.35);
-              }
-              .hero-showcase-covers {
-                display: grid;
-                grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 10px;
-                align-items: center;
-              }
-              .hero-showcase-cover {
-                aspect-ratio: 1 / 1;
-                border-radius: 10px;
-                overflow: hidden;
-                background: #fff;
-                border: 2px solid rgba(255, 255, 255, 0.9);
-                box-shadow: 0 8px 18px rgba(43, 37, 32, 0.1);
-                min-width: 0;
-              }
-              .hero-showcase-cover.is-featured {
-                transform: translateY(-4px);
-                box-shadow: 0 12px 24px rgba(43, 37, 32, 0.14);
-              }
-              .hero-showcase-cover img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-                border-radius: 0;
-              }
-              .hero-showcase-heading {
-                font-weight: 700;
-                font-size: 1.15rem;
-                line-height: 1.3;
-                color: var(--text-color);
-                margin: 0;
-              }
-              .hero-showcase-sub {
-                font-size: 0.88rem;
-                color: var(--text-muted);
-                margin: 4px 0 0;
-                line-height: 1.45;
-              }
-              .hero-showcase-trust {
-                list-style: none;
-                margin: 0;
-                padding: 12px 14px;
-                background: rgba(255, 255, 255, 0.72);
-                border: 1px solid rgba(255, 255, 255, 0.85);
-                border-radius: var(--radius-sm);
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-              }
-              .hero-showcase-trust li {
-                display: flex;
-                align-items: flex-start;
-                gap: 8px;
-                font-size: 0.88rem;
-                font-weight: 500;
-                color: var(--text-color);
-                line-height: 1.35;
-              }
-              .hero-showcase-trust svg {
-                flex-shrink: 0;
-                color: var(--success-color);
-                margin-top: 2px;
-              }
-              .hero-showcase-cta {
-                width: 100%;
-                padding: 13px 20px;
-                font-size: 0.98rem;
-                text-decoration: none;
-              }
-              @media (max-width: 767px) {
-                .hero-image-wrapper > .hero-bundle-showcase {
-                  padding: 16px 14px !important;
-                  text-align: left;
-                  gap: 14px;
-                }
-                .hero-showcase-covers {
-                  gap: 8px;
-                }
-                .hero-showcase-pill {
-                  font-size: 0.7rem;
-                  padding: 4px 9px;
-                  letter-spacing: 0.03em;
-                }
-                .hero-showcase-price-tag {
-                  font-size: 0.85rem;
-                  padding: 3px 10px;
-                }
-                .hero-showcase-heading {
-                  font-size: 1.05rem;
-                }
-                .hero-showcase-trust {
-                  padding: 10px 12px;
-                }
-                .hero-showcase-trust li {
-                  font-size: 0.84rem;
-                }
-              }
-            </style>
-
-            <div class="hero-bundle-showcase">
-              <div class="hero-showcase-top">
-                <span class="hero-showcase-pill">NUVETRA • 6-Guide Bundle</span>
-                <span class="hero-showcase-price-tag">{{ section.settings.actual_price | default: "$29" }} Total</span>
+            {%- assign bundle_target_url = section.settings.bundle_page_url | default: '/pages/build-a-bundle' -%}
+            <a href="{{ bundle_target_url }}" class="breakdown-item bundle-upsell-card" style="text-decoration: none; color: inherit; cursor: pointer; background: linear-gradient(135deg, #FAEDCD 0%, #E8EAE6 100%); border: 2px solid var(--primary-accent); display: flex; flex-direction: column;">
+              <div class="breakdown-item-img" style="background: rgba(255,255,255,0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--primary-accent); margin-bottom: 8px;">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                  <line x1="12" y1="22.08" x2="12" y2="12"/>
+                </svg>
+                <span style="font-weight: 700; font-size: 1rem; color: var(--text-color);">Build a 6-Guide Bundle</span>
               </div>
-
-              <div class="hero-showcase-covers">
-                <div class="hero-showcase-cover">
-                  <img src="{{ cover_1 }}" alt="{{ cover_alt_1 }}" loading="eager">
-                </div>
-                <div class="hero-showcase-cover is-featured">
-                  <img src="{{ cover_2 }}" alt="{{ cover_alt_2 }}" loading="eager">
-                </div>
-                <div class="hero-showcase-cover">
-                  <img src="{{ cover_3 }}" alt="{{ cover_alt_3 }}" loading="eager">
+              <div class="breakdown-item-info" style="display: flex; flex-direction: column; flex-grow: 1;">
+                <span class="badge" style="background: var(--primary-light); color: var(--primary-dark); align-self: flex-start;">Save Over {{ section.settings.savings_percentage | default: "80%" }}</span>
+                <div class="breakdown-item-title">Custom 6-Guide Bundle</div>
+                <div class="breakdown-item-desc">Curate your personalized bundle of 6 guides for one low price. Instant digital PDF delivery.</div>
+                <div class="card-meta" style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(43,37,32,0.08);">
+                  <span class="card-price" style="font-weight: 700; font-size: 1.15rem; color: var(--primary-dark);">{{ section.settings.actual_price | default: "$29" }}</span>
+                  <span class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem;">Build It</span>
                 </div>
               </div>
-
-              <div>
-                <div class="hero-showcase-heading">Build Your Custom 6-Guide Bundle</div>
-                <p class="hero-showcase-sub">Pick any 6 digital ebooks and receive instant PDF downloads via Filemonk right after checkout.</p>
-              </div>
-
-              <ul class="hero-showcase-trust">
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>Choose Any 6 Digital PDF Guides</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>Instant PDF Delivery</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>Actionable Frameworks &amp; Worksheets</span>
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>{{ section.settings.actual_price | default: "$29" }} Total (Save vs. Individual Guides)</span>
-                </li>
-              </ul>
-
-              <a href="{{ section.settings.bundle_page_url | default: '/pages/build-a-bundle' }}" class="btn btn-primary hero-showcase-cta">
-                Build Your 6-Book Bundle &rarr;
-              </a>
-            </div>
+            </a>
           {% endif %}
         </div>
       </div>
