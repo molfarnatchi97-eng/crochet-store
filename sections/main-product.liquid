@@ -29,25 +29,16 @@
           {% endif %}
         </div>
 
-        <!-- Gallery Thumbnails -->
-        <div class="thumbnail-row">
-          {% if product.images.size > 1 %}
+        {% if product.images.size > 1 %}
+          <!-- Gallery Thumbnails -->
+          <div class="thumbnail-row">
             {% for image in product.images %}
               <div class="thumbnail js-thumbnail {% if forloop.first %}active{% endif %}" data-src="{{ image | img_url: '800x800' }}">
                 <img src="{{ image | img_url: '150x150', crop: 'center' }}" alt="{{ product.title | escape }}">
               </div>
             {% endfor %}
-          {% else %}
-            <!-- Mock Thumbnails for preview/testing -->
-            {% for i in (1..3) %}
-              <div class="thumbnail js-thumbnail {% if forloop.first %}active{% endif %}" data-src="">
-                <div style="background: #E8EAE6; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 600; color: var(--text-muted);">
-                  View {{ i }}
-                </div>
-              </div>
-            {% endfor %}
-          {% endif %}
-        </div>
+          </div>
+        {% endif %}
       </div>
 
       <!-- Info Details Column -->
