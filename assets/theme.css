@@ -1272,6 +1272,65 @@ img {
     margin-top: 24px;
   }
 
+  .bundle-grid.js-bundle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .bundle-grid.js-bundle-grid .pattern-card {
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .bundle-grid.js-bundle-grid .selection-overlay {
+    top: 8px;
+    right: 8px;
+  }
+
+  .bundle-grid.js-bundle-grid .select-checkbox {
+    width: 24px;
+    height: 24px;
+  }
+
+  .bundle-grid.js-bundle-grid .card-image-wrapper {
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .bundle-grid.js-bundle-grid .card-image {
+    object-fit: contain;
+  }
+
+  .bundle-grid.js-bundle-grid .card-badge {
+    font-size: 0.65rem;
+    padding: 3px 8px;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .bundle-grid.js-bundle-grid .card-title {
+    font-size: 0.9rem;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+
+  .bundle-grid.js-bundle-grid .card-meta {
+    padding-top: 8px;
+    gap: 6px;
+  }
+
+  .bundle-grid.js-bundle-grid .card-price {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .bundle-grid.js-bundle-grid .card-select-status {
+    padding: 5px 10px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2;
+  }
+
   .bundle-checkout-bar {
     padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px));
   }
@@ -1372,11 +1431,24 @@ img {
     gap: 16px;
   }
 
+  .bundle-grid.js-bundle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
   .breakdown-item {
     padding: 18px;
   }
 
   .pattern-card {
     padding: 14px;
+  }
+
+  .bundle-grid.js-bundle-grid .pattern-card {
+    padding: 10px;
+  }
+
+  .bundle-grid.js-bundle-grid .card-title {
+    font-size: 0.85rem;
   }
 }
