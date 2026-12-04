@@ -34,81 +34,202 @@
 {%- endif -%}
 
 <div class="bundle-landing-wrapper">
-  <!-- Hero Section -->
-  <section class="landing-hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-badge-group">
-            <span class="badge badge-pdf">Digital PDF Guide Download</span>
-            <span class="badge badge-discount">Save {{ section.settings.savings_percentage | default: "80%" }}</span>
-          </div>
-          
-          <h1 class="hero-title">{{ section.settings.title | default: "The Ultimate Self-Improvement & Mental Productivity Bundle" }}</h1>
-          
-          <div class="hero-price-comparison">
-            <span class="price-actual">{{ section.settings.actual_price | default: "$29" }}</span>
-            <span class="price-compare">{{ section.settings.compare_at_price | default: "$150" }}</span>
-            <span class="price-savings">You Save {{ section.settings.savings_amount | default: "$121" }}!</span>
-          </div>
-
-          <p class="hero-description">
-            {{ section.settings.description | default: "Get instant access to 10 of our best-selling mental productivity guides and growth frameworks. Perfect for mastering daily focus, building unbreakable habits, and organizing your mental workflow. Actionable worksheets, printable planners, and comprehensive digital guides included." }}
-          </p>
-
-          <div class="hero-cta-group">
-            {%- if template.name != 'index' and bundle_prod != blank and bundle_prod.title != blank -%}
-              {%- assign bundle_variant = bundle_prod.selected_or_first_available_variant | default: bundle_prod.variants.first -%}
-              {%- form 'product', bundle_prod, id: 'bundle-checkout-form' -%}
-                <input type="hidden" name="id" value="{{ bundle_variant.id }}">
-                <button type="submit" class="btn btn-primary btn-large hero-buy-btn" {% unless bundle_variant.available %}disabled{% endunless %}>
-                  Get the Bundle - {{ section.settings.actual_price | default: "$29" }}
-                </button>
-              {%- endform -%}
-            {%- else -%}
-              <a href="{{ section.settings.bundle_page_url | default: '/pages/build-a-bundle' }}" class="btn btn-primary btn-large hero-buy-btn">
-                Build Your Bundle - {{ section.settings.actual_price | default: "$29" }}
+  {%- if template.name == 'index' -%}
+    <!-- Homepage Hero (Nuvetra Layout) -->
+    <section class="landing-hero home-hero">
+      <div class="container">
+        <div class="hero-grid home-hero-grid">
+          <div class="hero-content home-hero-content">
+            <h1 class="hero-title home-hero-title">{{ section.settings.title | default: "Six guides. $29. You choose which." }}</h1>
+            <p class="hero-description home-hero-desc">
+              {{ section.settings.description | default: "Pick any 6 self-improvement guides on calm, focus, confidence, discipline and goals. Every guide is a PDF you can download right after checkout." }}
+            </p>
+            <div class="home-hero-actions">
+              <a href="{{ section.settings.bundle_page_url | default: '/pages/build-a-bundle' }}" class="btn home-hero-primary-btn">
+                Build your bundle for {{ section.settings.actual_price | default: "$29" }}
               </a>
-            {%- endif -%}
+              <a href="/collections/all-products" class="home-hero-secondary-link">
+                Browse all guides
+              </a>
+            </div>
           </div>
-        </div>
 
-        <div class="hero-image-wrapper glass-panel">
-          {% if section.settings.hero_image %}
-            <img src="{{ section.settings.hero_image | img_url: '800x600', crop: 'center' }}" 
-                 alt="{{ section.settings.title | escape }}">
-          {% else %}
-            {%- assign bundle_target_url = section.settings.bundle_page_url | default: '/pages/build-a-bundle' -%}
-            <a href="{{ bundle_target_url }}" class="breakdown-item bundle-upsell-card" style="text-decoration: none; color: inherit; cursor: pointer; background: linear-gradient(135deg, #FAEDCD 0%, #E8EAE6 100%); border: 2px solid var(--primary-accent); display: flex; flex-direction: column;">
-              <div class="breakdown-item-img" style="background: rgba(255,255,255,0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--primary-accent); margin-bottom: 8px;">
-                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                  <line x1="12" y1="22.08" x2="12" y2="12"/>
-                </svg>
-                <span style="font-weight: 700; font-size: 1rem; color: var(--text-color);">Build a 6-Guide Bundle</span>
+          <div class="home-hero-visual">
+            {% if section.settings.hero_image %}
+              <div class="hero-image-wrapper glass-panel">
+                <img src="{{ section.settings.hero_image | img_url: '800x600', crop: 'center' }}" 
+                     alt="{{ section.settings.title | escape }}">
               </div>
-              <div class="breakdown-item-info" style="display: flex; flex-direction: column; flex-grow: 1;">
-                <span class="badge" style="background: var(--primary-light); color: var(--primary-dark); align-self: flex-start;">Save Over {{ section.settings.savings_percentage | default: "80%" }}</span>
-                <div class="breakdown-item-title">Custom 6-Guide Bundle</div>
-                <div class="breakdown-item-desc">Curate your personalized bundle of 6 guides for one low price. Instant digital PDF delivery.</div>
-                <div class="card-meta" style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(43,37,32,0.08);">
-                  <span class="card-price" style="font-weight: 700; font-size: 1.15rem; color: var(--primary-dark);">{{ section.settings.actual_price | default: "$29" }}</span>
-                  <span class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem;">Build It</span>
+            {% else %}
+              {%- assign cover_1 = 'productivity_guide_cover.jpg' | asset_url -%}
+              {%- assign cover_2 = 'habit_tracker_cover.jpg' | asset_url -%}
+              {%- assign cover_3 = 'morning_routine_cover.jpg' | asset_url -%}
+              {%- assign cover_4 = 'productivity_guide_cover.jpg' | asset_url -%}
+              {%- assign cover_alt_1 = 'Deep Work & Mental Productivity Guide' -%}
+              {%- assign cover_alt_2 = 'Atomic Habits & Daily Systems Guide' -%}
+              {%- assign cover_alt_3 = 'Morning Clarity & Focus Blueprint' -%}
+              {%- assign cover_alt_4 = 'Mental Productivity & Habit Guide' -%}
+              {%- if bundle_collection != blank and bundle_collection.products.size > 0 -%}
+                {%- assign img_idx = 0 -%}
+                {%- for prod in bundle_collection.products -%}
+                  {%- if prod.featured_image != blank -%}
+                    {%- assign img_idx = img_idx | plus: 1 -%}
+                    {%- if img_idx == 1 -%}
+                      {%- assign cover_1 = prod.featured_image | img_url: '500x650', crop: 'center' -%}
+                      {%- assign cover_alt_1 = prod.title | escape -%}
+                    {%- elsif img_idx == 2 -%}
+                      {%- assign cover_2 = prod.featured_image | img_url: '500x650', crop: 'center' -%}
+                      {%- assign cover_alt_2 = prod.title | escape -%}
+                    {%- elsif img_idx == 3 -%}
+                      {%- assign cover_3 = prod.featured_image | img_url: '500x650', crop: 'center' -%}
+                      {%- assign cover_alt_3 = prod.title | escape -%}
+                    {%- elsif img_idx == 4 -%}
+                      {%- assign cover_4 = prod.featured_image | img_url: '500x650', crop: 'center' -%}
+                      {%- assign cover_alt_4 = prod.title | escape -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+              <div class="hero-books-fan" aria-label="Preview of Nuvetra digital self-improvement guides">
+                <div class="hero-book-card book-1">
+                  <img src="{{ cover_1 }}" alt="{{ cover_alt_1 }}" loading="eager">
+                </div>
+                <div class="hero-book-card book-2">
+                  <img src="{{ cover_2 }}" alt="{{ cover_alt_2 }}" loading="eager">
+                </div>
+                <div class="hero-book-card book-3">
+                  <img src="{{ cover_3 }}" alt="{{ cover_alt_3 }}" loading="eager">
+                </div>
+                <div class="hero-book-card book-4">
+                  <img src="{{ cover_4 }}" alt="{{ cover_alt_4 }}" loading="eager">
                 </div>
               </div>
-            </a>
-          {% endif %}
+            {% endif %}
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Trust Bar (Right Below Hero) -->
+    <section class="home-trust-bar">
+      <div class="container">
+        <div class="home-trust-grid">
+          <div class="home-trust-item">Instant PDF delivery</div>
+          <div class="home-trust-item">Secure checkout with Stripe and PayPal</div>
+          <div class="home-trust-item">Lifetime access to your downloads</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic Categories Section -->
+    <section class="home-topics-section">
+      <div class="container">
+        <div class="home-section-head">
+          <h2>Start with what you want to change</h2>
+          <p>Five core topics designed for daily clarity. Explore a topic, then add your favorites to your bundle.</p>
+        </div>
+        <div class="home-topics-grid">
+          <a href="/collections/all-products" class="topic-card topic-calm">
+            <span class="topic-title">Calm</span>
+            <span class="topic-sub">Anxiety and stress</span>
+          </a>
+          <a href="/collections/all-products" class="topic-card topic-focus">
+            <span class="topic-title">Focus</span>
+            <span class="topic-sub">Attention and deep work</span>
+          </a>
+          <a href="/collections/all-products" class="topic-card topic-confidence">
+            <span class="topic-title">Confidence</span>
+            <span class="topic-sub">Self-belief and self-love</span>
+          </a>
+          <a href="/collections/all-products" class="topic-card topic-discipline">
+            <span class="topic-title">Discipline</span>
+            <span class="topic-sub">Habits and routines</span>
+          </a>
+          <a href="/collections/all-products" class="topic-card topic-goals">
+            <span class="topic-title">Goals</span>
+            <span class="topic-sub">Planning and success</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  {%- else -%}
+    <!-- Hero Section -->
+    <section class="landing-hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge-group">
+              <span class="badge badge-pdf">Digital PDF Guide Download</span>
+              <span class="badge badge-discount">Save {{ section.settings.savings_percentage | default: "80%" }}</span>
+            </div>
+            
+            <h1 class="hero-title">{{ section.settings.title | default: "The Ultimate Self-Improvement & Mental Productivity Bundle" }}</h1>
+            
+            <div class="hero-price-comparison">
+              <span class="price-actual">{{ section.settings.actual_price | default: "$29" }}</span>
+              <span class="price-compare">{{ section.settings.compare_at_price | default: "$150" }}</span>
+              <span class="price-savings">You Save {{ section.settings.savings_amount | default: "$121" }}!</span>
+            </div>
+
+            <p class="hero-description">
+              {{ section.settings.description | default: "Get instant access to 10 of our best-selling mental productivity guides and growth frameworks. Perfect for mastering daily focus, building unbreakable habits, and organizing your mental workflow. Actionable worksheets, printable planners, and comprehensive digital guides included." }}
+            </p>
+
+            <div class="hero-cta-group">
+              {%- if bundle_prod != blank and bundle_prod.title != blank -%}
+                {%- assign bundle_variant = bundle_prod.selected_or_first_available_variant | default: bundle_prod.variants.first -%}
+                {%- form 'product', bundle_prod, id: 'bundle-checkout-form' -%}
+                  <input type="hidden" name="id" value="{{ bundle_variant.id }}">
+                  <button type="submit" class="btn btn-primary btn-large hero-buy-btn" {% unless bundle_variant.available %}disabled{% endunless %}>
+                    Get the Bundle - {{ section.settings.actual_price | default: "$29" }}
+                  </button>
+                {%- endform -%}
+              {%- else -%}
+                <a href="{{ section.settings.bundle_page_url | default: '/pages/build-a-bundle' }}" class="btn btn-primary btn-large hero-buy-btn">
+                  Build Your Bundle - {{ section.settings.actual_price | default: "$29" }}
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+
+          <div class="hero-image-wrapper glass-panel">
+            {% if section.settings.hero_image %}
+              <img src="{{ section.settings.hero_image | img_url: '800x600', crop: 'center' }}" 
+                   alt="{{ section.settings.title | escape }}">
+            {% else %}
+              {%- assign bundle_target_url = section.settings.bundle_page_url | default: '/pages/build-a-bundle' -%}
+              <a href="{{ bundle_target_url }}" class="breakdown-item bundle-upsell-card" style="text-decoration: none; color: inherit; cursor: pointer; background: linear-gradient(135deg, #FAEDCD 0%, #E8EAE6 100%); border: 2px solid var(--primary-accent); display: flex; flex-direction: column;">
+                <div class="breakdown-item-img" style="background: rgba(255,255,255,0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center;">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--primary-accent); margin-bottom: 8px;">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12"/>
+                  </svg>
+                  <span style="font-weight: 700; font-size: 1rem; color: var(--text-color);">Build a 6-Guide Bundle</span>
+                </div>
+                <div class="breakdown-item-info" style="display: flex; flex-direction: column; flex-grow: 1;">
+                  <span class="badge" style="background: var(--primary-light); color: var(--primary-dark); align-self: flex-start;">Save Over {{ section.settings.savings_percentage | default: "80%" }}</span>
+                  <div class="breakdown-item-title">Custom 6-Guide Bundle</div>
+                  <div class="breakdown-item-desc">Curate your personalized bundle of 6 guides for one low price. Instant digital PDF delivery.</div>
+                  <div class="card-meta" style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(43,37,32,0.08);">
+                    <span class="card-price" style="font-weight: 700; font-size: 1.15rem; color: var(--primary-dark);">{{ section.settings.actual_price | default: "$29" }}</span>
+                    <span class="btn btn-primary" style="padding: 8px 18px; font-size: 0.85rem;">Build It</span>
+                  </div>
+                </div>
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
 
   <!-- Breakdown Section -->
   <section class="breakdown-section">
     <div class="container">
       <div class="section-header">
-        <h2>{{ section.settings.included_title | default: "What's Included in This Bundle" }}</h2>
+        <h2>{{ section.settings.included_title | default: "Choose from our guides" }}</h2>
         <p style="color: var(--text-muted);">{{ section.settings.included_description | default: "Each guide includes actionable step-by-step frameworks, printable worksheets, and lifetime digital updates." }}</p>
       </div>
 
@@ -218,46 +339,103 @@
     </div>
   </section>
 
-  <!-- Trust Badges Section -->
-  <section class="trust-badges-section">
-    <div class="container">
-      <div class="trust-grid">
-        <!-- Badge 1 -->
-        <div class="trust-badge-card">
-          <div class="trust-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-            </svg>
-          </div>
-          <div class="trust-title">Instant Delivery</div>
-          <div class="trust-desc">Files delivered instantly via email and on the confirmation screen.</div>
+  {%- if template.name == 'index' -%}
+    <!-- How the bundle works -->
+    <section class="home-steps-section" id="how-it-works">
+      <div class="container">
+        <div class="home-section-head">
+          <h2>How the bundle works</h2>
         </div>
-
-        <!-- Badge 2 -->
-        <div class="trust-badge-card">
-          <div class="trust-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
+        <div class="home-steps-grid">
+          <div class="home-step-card">
+            <div class="home-step-num">1</div>
+            <h3>Pick 6 guides</h3>
+            <p>Choose any six from the catalog. The counter shows how many you have left.</p>
           </div>
-          <div class="trust-title">Secure Checkout</div>
-          <div class="trust-desc">Fully encrypted checkout processed by Shopify Payments.</div>
-        </div>
-
-        <!-- Badge 3 -->
-        <div class="trust-badge-card">
-          <div class="trust-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
+          <div class="home-step-card">
+            <div class="home-step-num">2</div>
+            <h3>Pay $29 once</h3>
+            <p>One price for the whole bundle, paid securely at checkout.</p>
           </div>
-          <div class="trust-title">Lifetime Access</div>
-          <div class="trust-desc">Redownload your guides anytime, including any future guide updates.</div>
+          <div class="home-step-card">
+            <div class="home-step-num">3</div>
+            <h3>Download your PDFs</h3>
+            <p>Your guides arrive instantly after checkout. Read them on any device.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Questions (FAQ Accordion) -->
+    <section class="home-faq-section" id="faq">
+      <div class="container">
+        <div class="home-faq-wrap">
+          <h2>Questions</h2>
+          <div class="home-faq-list">
+            <details class="home-faq-item">
+              <summary>Can I choose any 6 guides?</summary>
+              <div class="home-faq-answer">
+                Yes. You can mix and match any 6 digital guides across all topics on the Build-a-Bundle page for one flat $29 total.
+              </div>
+            </details>
+            <details class="home-faq-item">
+              <summary>How do I receive my guides?</summary>
+              <div class="home-faq-answer">
+                Your PDF files are delivered instantly on the order confirmation screen and sent to your email address via Filemonk right after checkout.
+              </div>
+            </details>
+            <details class="home-faq-item">
+              <summary>What if it is not for me?</summary>
+              <div class="home-faq-answer">
+                If you need help accessing your downloads or have any questions about your guides, reach out through our Contact page and our support team will assist you.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  {%- else -%}
+    <!-- Trust Badges Section -->
+    <section class="trust-badges-section">
+      <div class="container">
+        <div class="trust-grid">
+          <!-- Badge 1 -->
+          <div class="trust-badge-card">
+            <div class="trust-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+            </div>
+            <div class="trust-title">Instant Delivery</div>
+            <div class="trust-desc">Files delivered instantly via email and on the confirmation screen.</div>
+          </div>
+
+          <!-- Badge 2 -->
+          <div class="trust-badge-card">
+            <div class="trust-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </div>
+            <div class="trust-title">Secure Checkout</div>
+            <div class="trust-desc">Fully encrypted checkout processed by Shopify Payments.</div>
+          </div>
+
+          <!-- Badge 3 -->
+          <div class="trust-badge-card">
+            <div class="trust-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <div class="trust-title">Lifetime Access</div>
+            <div class="trust-desc">Redownload your guides anytime, including any future guide updates.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
 
   {% unless template.name == 'index' %}
     {% if section.settings.show_builder_system %}
@@ -345,7 +523,7 @@
       "type": "text",
       "id": "included_title",
       "label": "Breakdown Section Heading",
-      "default": "What's Included in This Bundle"
+      "default": "Choose from our guides"
     },
     {
       "type": "textarea",

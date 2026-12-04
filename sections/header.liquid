@@ -8,40 +8,39 @@
   <div class="container header-container">
     <!-- Logo -->
     <a href="/" class="logo-text">
-      <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-      </svg>
-      {{ shop.name | default: "MindFlow" }}
+      {{ shop.name | default: "Nuvetra" }}
     </a>
 
     <!-- Desktop Navigation Menu -->
     <nav class="desktop-nav" aria-label="Primary Navigation">
       <ul class="nav-menu">
-        {%- if header_menu != blank and header_menu.links.size > 0 -%}
+        {%- if section.settings.use_shopify_menu and header_menu != blank and header_menu.links.size > 0 -%}
           {%- for link in header_menu.links -%}
             <li>
-              <a href="{{ link.url }}" class="nav-link{% if link.active %} active{% endif %}" {% if link.url contains 'build-a-bundle' %}style="color: var(--primary-accent); font-weight: 600;"{% endif %}>
+              <a href="{{ link.url }}" class="nav-link{% if link.active %} active{% endif %}" {% if link.url contains 'build-a-bundle' %}style="color: var(--primary-dark); font-weight: 600;"{% endif %}>
                 {{ link.title }}
               </a>
             </li>
           {%- endfor -%}
         {%- else -%}
-          <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="/collections/all-products" class="nav-link">Guides</a></li>
-          <li><a href="/pages/build-a-bundle" class="nav-link" style="color: var(--primary-accent); font-weight: 600;">Build a Bundle</a></li>
+          <li><a href="/" class="nav-link{% if request.page_type == 'index' %} active{% endif %}">Home</a></li>
+          <li><a href="/collections/all-products" class="nav-link{% if request.page_type == 'collection' %} active{% endif %}">All guides</a></li>
+          <li><a href="/pages/build-a-bundle" class="nav-link{% if page.handle == 'build-a-bundle' %} active{% endif %}">Bundle</a></li>
+          <li><a href="/#how-it-works" class="nav-link">How it works</a></li>
+          <li><a href="/#faq" class="nav-link">FAQ</a></li>
+          <li><a href="/pages/contact" class="nav-link{% if page.handle == 'contact' %} active{% endif %}">Contact</a></li>
         {%- endif -%}
       </ul>
     </nav>
 
     <!-- Cart & Mobile Menu Actions -->
     <div class="header-actions">
-      <a href="/cart" class="cart-icon-wrapper" aria-label="Cart">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="9" cy="21" r="1"/>
-          <circle cx="20" cy="21" r="1"/>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-        </svg>
-        <span class="cart-count js-header-cart-count">0</span>
+      <a href="/cart" class="header-cart-link" aria-label="Cart">
+        Cart (<span class="js-header-cart-count">{{ cart.item_count | default: 0 }}</span>)
+      </a>
+
+      <a href="/pages/build-a-bundle" class="btn header-bundle-cta">
+        Build your bundle
       </a>
 
       <button type="button"
@@ -66,19 +65,25 @@
   <nav id="mobile-nav-drawer" class="mobile-nav-drawer js-mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
     <div class="container">
       <ul class="mobile-nav-list">
-        {%- if header_menu != blank and header_menu.links.size > 0 -%}
+        {%- if section.settings.use_shopify_menu and header_menu != blank and header_menu.links.size > 0 -%}
           {%- for link in header_menu.links -%}
             <li>
-              <a href="{{ link.url }}" class="mobile-nav-link{% if link.active %} active{% endif %}" {% if link.url contains 'build-a-bundle' %}style="color: var(--primary-accent); font-weight: 600;"{% endif %}>
+              <a href="{{ link.url }}" class="mobile-nav-link{% if link.active %} active{% endif %}" {% if link.url contains 'build-a-bundle' %}style="color: var(--primary-dark); font-weight: 600;"{% endif %}>
                 {{ link.title }}
               </a>
             </li>
           {%- endfor -%}
         {%- else -%}
-          <li><a href="/" class="mobile-nav-link">Home</a></li>
-          <li><a href="/collections/all-products" class="mobile-nav-link">Guides</a></li>
-          <li><a href="/pages/build-a-bundle" class="mobile-nav-link" style="color: var(--primary-accent); font-weight: 600;">Build a Bundle</a></li>
+          <li><a href="/" class="mobile-nav-link{% if request.page_type == 'index' %} active{% endif %}">Home</a></li>
+          <li><a href="/collections/all-products" class="mobile-nav-link{% if request.page_type == 'collection' %} active{% endif %}">All guides</a></li>
+          <li><a href="/pages/build-a-bundle" class="mobile-nav-link{% if page.handle == 'build-a-bundle' %} active{% endif %}">Bundle</a></li>
+          <li><a href="/#how-it-works" class="mobile-nav-link">How it works</a></li>
+          <li><a href="/#faq" class="mobile-nav-link">FAQ</a></li>
+          <li><a href="/pages/contact" class="mobile-nav-link{% if page.handle == 'contact' %} active{% endif %}">Contact</a></li>
         {%- endif -%}
+        <li class="mobile-nav-cta-item">
+          <a href="/pages/build-a-bundle" class="btn header-bundle-cta" style="width: 100%; text-align: center;">Build your bundle</a>
+        </li>
       </ul>
     </div>
   </nav>
@@ -88,6 +93,12 @@
 {
   "name": "Header",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_shopify_menu",
+      "label": "Use Shopify navigation menu instead of default Nuvetra links",
+      "default": false
+    },
     {
       "type": "link_list",
       "id": "menu",

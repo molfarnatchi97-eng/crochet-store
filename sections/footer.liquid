@@ -5,7 +5,7 @@
 
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
+    <div class="footer-grid home-footer-grid">
       {% if section.blocks.size > 0 %}
         {% for block in section.blocks %}
           {% case block.type %}
@@ -42,14 +42,11 @@
 
             {% when 'brand_info' %}
               <div class="footer-col" style="max-width: 320px;" {{ block.shopify_attributes }}>
-                <span class="logo-text" style="font-size: 1.4rem;">
-                  <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                  </svg>
-                  {{ block.settings.title | default: shop.name }}
+                <span class="logo-text" style="font-size: 1.3rem;">
+                  {{ block.settings.title | default: shop.name | default: "Nuvetra" }}
                 </span>
                 {% if block.settings.description != blank %}
-                  <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">
+                  <p class="footer-brand-desc">
                     {{ block.settings.description }}
                   </p>
                 {% endif %}
@@ -60,20 +57,17 @@
         <!-- Default Fallback Columns when no blocks are explicitly added -->
         <!-- Logo / Info Column -->
         <div class="footer-col" style="max-width: 320px;">
-          <span class="logo-text" style="font-size: 1.4rem;">
-            <svg class="logo-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
-            {{ shop.name | default: "MindFlow" }}
+          <span class="logo-text" style="font-size: 1.3rem;">
+            {{ shop.name | default: "Nuvetra" }}
           </span>
-          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 8px;">
-            Premium digital productivity guides and growth planners designed for peak performance, mental clarity, and daily habit mastery.
+          <p class="footer-brand-desc">
+            Self-improvement guides as instant PDF downloads.
           </p>
         </div>
 
-        <!-- Links Column -->
+        <!-- Shop Column -->
         <div class="footer-col">
-          <div class="footer-col-title">{{ section.settings.footer_menu_title | default: "Shop Guides" }}</div>
+          <div class="footer-col-title">{{ section.settings.footer_menu_title | default: "Shop" }}</div>
           <ul class="footer-links">
             {%- assign footer_menu = section.settings.footer_menu -%}
             {%- if footer_menu != blank and footer_menu.links.size > 0 -%}
@@ -84,20 +78,16 @@
               {%- for link in linklists[footer_menu].links -%}
                 <li><a href="{{ link.url }}">{{ link.title }}</a></li>
               {%- endfor -%}
-            {%- elsif linklists['footer'].links.size > 0 -%}
-              {%- for link in linklists['footer'].links -%}
-                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
-              {%- endfor -%}
             {%- else -%}
-              <li><a href="/collections/all-products">All Products</a></li>
-              <li><a href="/pages/build-a-bundle">Build-a-Bundle</a></li>
+              <li><a href="/collections/all-products">All guides</a></li>
+              <li><a href="/pages/build-a-bundle">Build a bundle</a></li>
             {%- endif -%}
           </ul>
         </div>
 
-        <!-- Customer Service / Support Column -->
+        <!-- Help Column -->
         <div class="footer-col">
-          <div class="footer-col-title">{{ section.settings.support_menu_title | default: "Customer Service" }}</div>
+          <div class="footer-col-title">{{ section.settings.support_menu_title | default: "Help" }}</div>
           <ul class="footer-links">
             {%- assign support_menu = section.settings.support_menu -%}
             {%- if support_menu != blank and support_menu.links.size > 0 -%}
@@ -112,30 +102,29 @@
               {%- for link in linklists['customer-service'].links -%}
                 <li><a href="{{ link.url }}">{{ link.title }}</a></li>
               {%- endfor -%}
-            {%- elsif linklists['footer'].links.size > 0 -%}
-              {%- for link in linklists['footer'].links -%}
-                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
-              {%- endfor -%}
             {%- else -%}
-              <li><a href="/search">Search</a></li>
-              <li><a href="/pages/contact">Contact Support</a></li>
-              <li><a href="/policies/terms-of-service">Terms of Service</a></li>
-              <li><a href="/policies/privacy-policy">Privacy Policy</a></li>
+              <li><a href="/pages/contact">Contact us</a></li>
+              <li><a href="/#faq">FAQ</a></li>
+              <li><a href="/policies/refund-policy">Refund policy</a></li>
             {%- endif -%}
+          </ul>
+        </div>
+
+        <!-- Legal Column -->
+        <div class="footer-col">
+          <div class="footer-col-title">Legal</div>
+          <ul class="footer-links">
+            <li><a href="/policies/privacy-policy">Privacy policy</a></li>
+            <li><a href="/policies/terms-of-service">Terms of service</a></li>
           </ul>
         </div>
       {% endif %}
     </div>
 
-    <!-- Bottom Copyright / Socials -->
+    <!-- Bottom Copyright -->
     <div class="footer-bottom">
       <div class="copyright">
-        &copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: "MindFlow" }}. All digital guides and planners are for personal use.
-      </div>
-      <div class="payment-badges" style="display: flex; gap: 8px; opacity: 0.65;">
-        <span style="font-size: 0.75rem; border: 1px solid var(--text-muted); padding: 2px 6px; border-radius: 4px;">Shopify Secure</span>
-        <span style="font-size: 0.75rem; border: 1px solid var(--text-muted); padding: 2px 6px; border-radius: 4px;">PayPal</span>
-        <span style="font-size: 0.75rem; border: 1px solid var(--text-muted); padding: 2px 6px; border-radius: 4px;">Stripe</span>
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: "Nuvetra" }}. All guides are for personal use.
       </div>
     </div>
   </div>
@@ -149,7 +138,7 @@
       "type": "text",
       "id": "footer_menu_title",
       "label": "Shop Menu Heading",
-      "default": "Shop Guides"
+      "default": "Shop"
     },
     {
       "type": "link_list",
@@ -160,8 +149,8 @@
     {
       "type": "text",
       "id": "support_menu_title",
-      "label": "Customer Service Heading",
-      "default": "Customer Service"
+      "label": "Help Heading",
+      "default": "Help"
     },
     {
       "type": "link_list",
@@ -211,18 +200,18 @@
       "type": "brand_info",
       "name": "Brand Info / Logo",
       "settings": [
-        {
-          "type": "text",
-          "id": "title",
-          "label": "Store Name",
-          "default": "MindFlow"
-        },
-        {
-          "type": "textarea",
-          "id": "description",
-          "label": "Description",
-          "default": "Premium digital productivity guides and growth planners designed for peak performance, mental clarity, and daily habit mastery."
-        }
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Store Name",
+        "default": "Nuvetra"
+      },
+      {
+        "type": "textarea",
+        "id": "description",
+        "label": "Description",
+        "default": "Self-improvement guides as instant PDF downloads."
+      }
       ]
     }
   ],

@@ -3,8 +3,9 @@
     "banner": {
       "type": "bundle-landing",
       "settings": {
-        "title": "Build Your Premium Self-Improvement Bundle",
-        "description": "Unlock peak mental performance and focus! Get instant access to our handpicked self-improvement guides and productivity systems, all with actionable frameworks and digital worksheets. Save over 80% with our multi-guide bundle offers."
+        "title": "Six guides. $29. You choose which.",
+        "description": "Pick any 6 self-improvement guides on calm, focus, confidence, discipline and goals. Every guide is a PDF you can download right after checkout.",
+        "included_title": "Choose from our guides"
       }
     }
   },
