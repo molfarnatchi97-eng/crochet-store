@@ -418,43 +418,51 @@ function showNotification(message, type = 'success') {
   }
 
   const isMobile = window.innerWidth < 768;
-  const hasStickyCheckout = Boolean(document.querySelector('.js-bundle-checkout-bar'));
 
-  // Style toast dynamically (mobile-safe bounds)
+  // Style toast cleanly at top-center so it never covers bottom checkout/add-to-cart buttons
   Object.assign(toast.style, {
     position: 'fixed',
-    bottom: isMobile && hasStickyCheckout ? '136px' : '100px',
-    right: isMobile ? '16px' : '24px',
-    left: isMobile ? '16px' : 'auto',
-    padding: isMobile ? '12px 16px' : '16px 24px',
-    borderRadius: '8px',
+    top: isMobile ? '74px' : '90px',
+    bottom: 'auto',
+    left: '50%',
+    right: 'auto',
+    padding: isMobile ? '10px 14px' : '11px 18px',
+    borderRadius: '50px',
     color: '#2B2520',
     zIndex: '1000',
-    boxShadow: '0 8px 30px rgba(0,0,0,0.12)',
+    boxShadow: '0 8px 24px rgba(43, 37, 32, 0.14)',
     fontWeight: '600',
-    fontSize: '0.95rem',
-    transform: 'translateY(150%)',
-    transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+    fontSize: isMobile ? '0.84rem' : '0.9rem',
+    lineHeight: '1.35',
+    textAlign: 'center',
+    transform: 'translate(-50%, -12px)',
+    opacity: '0',
+    pointerEvents: 'none',
+    transition: 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease',
     backdropFilter: 'blur(10px)',
     webkitBackdropFilter: 'blur(10px)',
     border: '1px solid rgba(255,255,255,0.3)',
-    maxWidth: isMobile ? 'calc(100vw - 32px)' : '350px',
-    margin: isMobile ? '0 auto' : '0'
+    width: 'max-content',
+    maxWidth: isMobile ? 'calc(100vw - 24px)' : '420px'
   });
 
   // Set colors based on type
   if (type === 'success') {
-    toast.style.background = 'rgba(232, 234, 230, 0.95)'; // Sage
-    toast.style.borderColor = 'rgba(91, 112, 101, 0.3)';
+    toast.style.background = 'rgba(232, 234, 230, 0.96)'; // Sage
+    toast.style.borderColor = 'rgba(91, 112, 101, 0.35)';
   } else if (type === 'warning' || type === 'error') {
-    toast.style.background = 'rgba(255, 235, 234, 0.95)'; // Pale Red
-    toast.style.borderColor = 'rgba(211, 47, 47, 0.3)';
+    toast.style.background = 'rgba(255, 235, 234, 0.96)'; // Pale Red
+    toast.style.borderColor = 'rgba(211, 47, 47, 0.35)';
   }
 
   toast.textContent = message;
-  toast.style.transform = 'translateY(0)';
+  toast.offsetHeight; // trigger reflow for smooth animation
+  toast.style.transform = 'translate(-50%, 0)';
+  toast.style.opacity = '1';
 
-  setTimeout(() => {
-    toast.style.transform = 'translateY(150%)';
-  }, 3500);
+  clearTimeout(toast._hideTimer);
+  toast._hideTimer = setTimeout(() => {
+    toast.style.transform = 'translate(-50%, -12px)';
+    toast.style.opacity = '0';
+  }, 2200);
 }
