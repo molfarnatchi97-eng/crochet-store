@@ -24,7 +24,7 @@
           {%- endfor -%}
         {%- else -%}
           <li><a href="/" class="nav-link{% if request.page_type == 'index' %} active{% endif %}">Home</a></li>
-          <li><a href="/collections/all-products" class="nav-link{% if request.page_type == 'collection' %} active{% endif %}">All guides</a></li>
+          <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" class="nav-link{% if request.page_type == 'collection' %} active{% endif %}">All guides</a></li>
           <li><a href="/pages/build-a-bundle" class="nav-link{% if page.handle == 'build-a-bundle' %} active{% endif %}">Bundle</a></li>
           <li><a href="/#how-it-works" class="nav-link">How it works</a></li>
           <li><a href="/#faq" class="nav-link">FAQ</a></li>
@@ -75,7 +75,7 @@
           {%- endfor -%}
         {%- else -%}
           <li><a href="/" class="mobile-nav-link{% if request.page_type == 'index' %} active{% endif %}">Home</a></li>
-          <li><a href="/collections/all-products" class="mobile-nav-link{% if request.page_type == 'collection' %} active{% endif %}">All guides</a></li>
+          <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" class="mobile-nav-link{% if request.page_type == 'collection' %} active{% endif %}">All guides</a></li>
           <li><a href="/pages/build-a-bundle" class="mobile-nav-link{% if page.handle == 'build-a-bundle' %} active{% endif %}">Bundle</a></li>
           <li><a href="/#how-it-works" class="mobile-nav-link">How it works</a></li>
           <li><a href="/#faq" class="mobile-nav-link">FAQ</a></li>

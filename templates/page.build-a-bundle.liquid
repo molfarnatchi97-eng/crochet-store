@@ -11,6 +11,26 @@
       {% endif %}
     </div>
 
-    {% render 'build-a-bundle' %}
+    {%- assign bundle_collection = collections['all'] -%}
+    {%- if collections['all-products'] != blank and collections['all-products'].products_count > bundle_collection.products_count -%}
+      {%- assign bundle_collection = collections['all-products'] -%}
+    {%- endif -%}
+    {%- if bundle_collection == blank or bundle_collection.products_count == 0 -%}
+      {%- assign bundle_collection = collections['all-products'] -%}
+    {%- endif -%}
+    {%- if bundle_collection == blank or bundle_collection.products_count == 0 -%}
+      {%- assign bundle_collection = collections['productivity-guides'] -%}
+    {%- endif -%}
+    {%- if bundle_collection == blank or bundle_collection.products_count == 0 -%}
+      {%- assign bundle_collection = collections.first -%}
+    {%- endif -%}
+
+    {%- if bundle_collection != blank -%}
+      {% paginate bundle_collection.products by 250 %}
+        {% render 'build-a-bundle', bundle_collection: bundle_collection, bundle_products: bundle_collection.products, bundle_paginate: paginate %}
+      {% endpaginate %}
+    {%- else -%}
+      {% render 'build-a-bundle' %}
+    {%- endif -%}
   </div>
 </div>

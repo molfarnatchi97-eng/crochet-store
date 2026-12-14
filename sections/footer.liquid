@@ -79,7 +79,7 @@
                 <li><a href="{{ link.url }}">{{ link.title }}</a></li>
               {%- endfor -%}
             {%- else -%}
-              <li><a href="/collections/all-products">All guides</a></li>
+              <li><a href="{{ routes.all_products_collection_url | default: '/collections/all' }}">All guides</a></li>
               <li><a href="/pages/build-a-bundle">Build a bundle</a></li>
             {%- endif -%}
           </ul>

@@ -22,40 +22,62 @@
     </div>
 
     <!-- Collection Grid -->
-    <div class="bundle-grid" style="margin-top: 0;">
-      {% if collection.products.size > 0 %}
-        {% for product in collection.products %}
-          <a href="{{ product.url }}" class="pattern-card glass-panel" style="text-decoration: none; color: inherit;">
-            <div class="card-image-wrapper">
-              {% if product.featured_image %}
-                <img src="{{ product.featured_image | img_url: '600x600', crop: 'center' }}" 
-                     alt="{{ product.title | escape }}" 
-                     class="card-image"
-                     loading="lazy">
-              {% else %}
-                <div class="card-image" style="background: linear-gradient(135deg, #FAEDCD 0%, #FAF6F0 100%); display: flex; align-items: center; justify-content: center; height: 100%;">
-                  <span style="color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">No Image</span>
-                </div>
-              {% endif %}
-            </div>
-            <div class="card-info">
-              <span class="badge badge-pdf card-badge">Instant PDF Download</span>
-              <h3 class="card-title">{{ product.title }}</h3>
-              <div class="card-meta">
-                <span class="card-price">{{ product.price | money }}</span>
-                <span class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;">View</span>
+    {% paginate collection.products by 250 %}
+      <div class="bundle-grid" style="margin-top: 0;">
+        {% if collection.products.size > 0 %}
+          {% for product in collection.products %}
+            <a href="{{ product.url }}" class="pattern-card glass-panel" style="text-decoration: none; color: inherit;">
+              <div class="card-image-wrapper">
+                {% if product.featured_image %}
+                  <img src="{{ product.featured_image | img_url: '600x600', crop: 'center' }}" 
+                       alt="{{ product.title | escape }}" 
+                       class="card-image"
+                       loading="lazy">
+                {% else %}
+                  <div class="card-image" style="background: linear-gradient(135deg, #FAEDCD 0%, #FAF6F0 100%); display: flex; align-items: center; justify-content: center; height: 100%;">
+                    <span style="color: var(--text-muted); font-size: 0.85rem; font-weight: 500;">No Image</span>
+                  </div>
+                {% endif %}
               </div>
-            </div>
-          </a>
-        {% endfor %}
-      {% else %}
-        <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: var(--gradient-card); border-radius: var(--radius-md); border: 1px solid var(--glass-border);">
-          <h3 style="margin-bottom: 12px; color: var(--text-color);">No products found</h3>
-          <p style="color: var(--text-muted); margin-bottom: 24px;">There are no products in this collection yet. Add products in your Shopify admin to display them here.</p>
-          <a href="/pages/build-a-bundle" class="btn btn-primary">Build a Bundle</a>
-        </div>
+              <div class="card-info">
+                <span class="badge badge-pdf card-badge">Instant PDF Download</span>
+                <h3 class="card-title">{{ product.title }}</h3>
+                <div class="card-meta">
+                  <span class="card-price">{{ product.price | money }}</span>
+                  <span class="btn btn-outline" style="padding: 6px 14px; font-size: 0.85rem;">View</span>
+                </div>
+              </div>
+            </a>
+          {% endfor %}
+        {% else %}
+          <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: var(--gradient-card); border-radius: var(--radius-md); border: 1px solid var(--glass-border);">
+            <h3 style="margin-bottom: 12px; color: var(--text-color);">No products found</h3>
+            <p style="color: var(--text-muted); margin-bottom: 24px;">There are no products in this collection yet. Add products in your Shopify admin to display them here.</p>
+            <a href="/pages/build-a-bundle" class="btn btn-primary">Build a Bundle</a>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="pagination-nav" aria-label="Pagination" style="margin-top: 48px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
+          {% if paginate.previous %}
+            <a href="{{ paginate.previous.url }}" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.9rem;">&larr; Previous</a>
+          {% endif %}
+          {% for part in paginate.parts %}
+            {% if part.is_link %}
+              <a href="{{ part.url }}" class="btn btn-outline" style="padding: 10px 16px; font-size: 0.9rem;">{{ part.title }}</a>
+            {% elsif part.title == paginate.current_page %}
+              <span class="btn btn-primary" aria-current="page" style="padding: 10px 16px; font-size: 0.9rem; cursor: default;">{{ part.title }}</span>
+            {% else %}
+              <span style="padding: 10px 6px; color: var(--text-muted);">{{ part.title }}</span>
+            {% endif %}
+          {% endfor %}
+          {% if paginate.next %}
+            <a href="{{ paginate.next.url }}" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.9rem;">Next &rarr;</a>
+          {% endif %}
+        </nav>
       {% endif %}
-    </div>
+    {% endpaginate %}
   </div>
 </div>
 

@@ -38,7 +38,7 @@
           </div>
           <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0;">Taxes and shipping calculated at checkout</p>
           <div style="display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap;">
-            <a href="/collections/all-products" class="btn btn-outline" style="padding: 12px 24px; text-decoration: none;">Continue Shopping</a>
+            <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" class="btn btn-outline" style="padding: 12px 24px; text-decoration: none;">Continue Shopping</a>
             <button type="submit" name="checkout" class="btn btn-primary" style="padding: 12px 32px; font-weight: 700; cursor: pointer;">Check Out</button>
           </div>
         </div>
@@ -47,7 +47,7 @@
       <div class="glass-panel" style="text-align: center; padding: 60px 20px; border-radius: var(--radius-lg, 16px); background: var(--gradient-card); border: 1px solid var(--glass-border);">
         <h2 style="margin-bottom: 12px; color: var(--text-color);">Your cart is currently empty</h2>
         <p style="color: var(--text-muted); margin-bottom: 24px;">Explore our digital productivity guides and bundles to get started.</p>
-        <a href="/collections/all-products" class="btn btn-primary" style="text-decoration: none;">Browse Guides</a>
+        <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" class="btn btn-primary" style="text-decoration: none;">Browse Guides</a>
       </div>
     {% endif %}
   </div>

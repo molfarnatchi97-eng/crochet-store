@@ -7,10 +7,13 @@
   {%- assign bundle_collection = collections[section.settings.collection] -%}
 {%- endif -%}
 {%- if bundle_collection == blank or bundle_collection.products_count == 0 -%}
-  {%- assign bundle_collection = collections['all-products'] -%}
+  {%- assign bundle_collection = collections['all'] -%}
+  {%- if collections['all-products'] != blank and collections['all-products'].products_count > bundle_collection.products_count -%}
+    {%- assign bundle_collection = collections['all-products'] -%}
+  {%- endif -%}
 {%- endif -%}
 {%- if bundle_collection == blank or bundle_collection.products_count == 0 -%}
-  {%- assign bundle_collection = collections['all'] -%}
+  {%- assign bundle_collection = collections['all-products'] -%}
 {%- endif -%}
 {%- if bundle_collection == blank or bundle_collection.products_count == 0 -%}
   {%- assign bundle_collection = collections['productivity-guides'] -%}
@@ -48,7 +51,7 @@
               <a href="{{ section.settings.bundle_page_url | default: '/pages/build-a-bundle' }}" class="btn home-hero-primary-btn">
                 Build your bundle for {{ section.settings.actual_price | default: "$29" }}
               </a>
-              <a href="/collections/all-products" class="home-hero-secondary-link">
+              <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" class="home-hero-secondary-link">
                 Browse all guides
               </a>
             </div>
@@ -130,23 +133,24 @@
           <p>Five core topics designed for daily clarity. Explore a topic, then add your favorites to your bundle.</p>
         </div>
         <div class="home-topics-grid">
-          <a href="/collections/all-products" class="topic-card topic-calm">
+          {%- assign all_guides_url = routes.all_products_collection_url | default: '/collections/all' -%}
+          <a href="{{ all_guides_url }}" class="topic-card topic-calm">
             <span class="topic-title">Calm</span>
             <span class="topic-sub">Anxiety and stress</span>
           </a>
-          <a href="/collections/all-products" class="topic-card topic-focus">
+          <a href="{{ all_guides_url }}" class="topic-card topic-focus">
             <span class="topic-title">Focus</span>
             <span class="topic-sub">Attention and deep work</span>
           </a>
-          <a href="/collections/all-products" class="topic-card topic-confidence">
+          <a href="{{ all_guides_url }}" class="topic-card topic-confidence">
             <span class="topic-title">Confidence</span>
             <span class="topic-sub">Self-belief and self-love</span>
           </a>
-          <a href="/collections/all-products" class="topic-card topic-discipline">
+          <a href="{{ all_guides_url }}" class="topic-card topic-discipline">
             <span class="topic-title">Discipline</span>
             <span class="topic-sub">Habits and routines</span>
           </a>
-          <a href="/collections/all-products" class="topic-card topic-goals">
+          <a href="{{ all_guides_url }}" class="topic-card topic-goals">
             <span class="topic-title">Goals</span>
             <span class="topic-sub">Planning and success</span>
           </a>
@@ -449,7 +453,13 @@
             </p>
           </div>
 
-          {% render 'build-a-bundle', bundle_collection: bundle_collection, bundle_price: section.settings.actual_price %}
+          {%- if bundle_collection != blank -%}
+            {% paginate bundle_collection.products by 250 %}
+              {% render 'build-a-bundle', bundle_collection: bundle_collection, bundle_products: bundle_collection.products, bundle_paginate: paginate, bundle_price: section.settings.actual_price %}
+            {% endpaginate %}
+          {%- else -%}
+            {% render 'build-a-bundle', bundle_collection: bundle_collection, bundle_price: section.settings.actual_price %}
+          {%- endif -%}
         </div>
       </section>
     {% endif %}

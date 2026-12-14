@@ -8,10 +8,13 @@
   {%- assign active_collection = collections[bundle_collection] -%}
 {%- endif -%}
 {%- if active_collection == blank or active_collection.products_count == 0 -%}
-  {%- assign active_collection = collections['all-products'] -%}
+  {%- assign active_collection = collections['all'] -%}
+  {%- if collections['all-products'] != blank and collections['all-products'].products_count > active_collection.products_count -%}
+    {%- assign active_collection = collections['all-products'] -%}
+  {%- endif -%}
 {%- endif -%}
 {%- if active_collection == blank or active_collection.products_count == 0 -%}
-  {%- assign active_collection = collections['all'] -%}
+  {%- assign active_collection = collections['all-products'] -%}
 {%- endif -%}
 {%- if active_collection == blank or active_collection.products_count == 0 -%}
   {%- assign active_collection = collections['productivity-guides'] -%}
@@ -19,6 +22,7 @@
 {%- if active_collection == blank or active_collection.products_count == 0 -%}
   {%- assign active_collection = collections.first -%}
 {%- endif -%}
+{%- assign display_products = bundle_products | default: active_collection.products -%}
 
 <!-- Sticky Top Progress Bar -->
 <div class="bundle-progress-bar js-bundle-progress-bar">
@@ -41,8 +45,8 @@
 
 <!-- Product Selection Grid -->
 <div class="bundle-grid js-bundle-grid">
-  {% if active_collection != blank and active_collection.products.size > 0 %}
-    {% for product in active_collection.products %}
+  {% if display_products != blank and display_products.size > 0 %}
+    {% for product in display_products %}
       {% assign variant = product.selected_or_first_available_variant | default: product.variants.first %}
       {% if variant.id %}
       <!-- Guide Selection Card -->
@@ -96,6 +100,26 @@
     </div>
   {% endif %}
 </div>
+
+{% if bundle_paginate != blank and bundle_paginate.pages > 1 %}
+  <nav class="pagination-nav" aria-label="Pagination" style="margin-top: 40px; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap;">
+    {% if bundle_paginate.previous %}
+      <a href="{{ bundle_paginate.previous.url }}" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.9rem;">&larr; Previous</a>
+    {% endif %}
+    {% for part in bundle_paginate.parts %}
+      {% if part.is_link %}
+        <a href="{{ part.url }}" class="btn btn-outline" style="padding: 10px 16px; font-size: 0.9rem;">{{ part.title }}</a>
+      {% elsif part.title == bundle_paginate.current_page %}
+        <span class="btn btn-primary" aria-current="page" style="padding: 10px 16px; font-size: 0.9rem; cursor: default;">{{ part.title }}</span>
+      {% else %}
+        <span style="padding: 10px 6px; color: var(--text-muted);">{{ part.title }}</span>
+      {% endif %}
+    {% endfor %}
+    {% if bundle_paginate.next %}
+      <a href="{{ bundle_paginate.next.url }}" class="btn btn-outline" style="padding: 10px 18px; font-size: 0.9rem;">Next &rarr;</a>
+    {% endif %}
+  </nav>
+{% endif %}
 
 <!-- Sticky Bottom Checkout CTA drawer -->
 <div class="bundle-checkout-bar js-bundle-checkout-bar">
