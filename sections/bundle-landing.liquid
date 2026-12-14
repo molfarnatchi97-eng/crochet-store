@@ -254,7 +254,6 @@
                 {% endif %}
               </div>
               <div class="breakdown-item-info">
-                <span class="badge badge-pdf" style="align-self: flex-start;">Instant PDF Download</span>
                 <div class="breakdown-item-title">{{ product.title }}</div>
                 {% if product.description != blank %}
                   <div class="breakdown-item-desc">{{ product.description | strip_html | truncate: 130 }}</div>
@@ -266,7 +265,7 @@
             </a>
           {% endfor %}
 
-          {% if template.name == 'index' or section.settings.show_bundle_card %}
+          {% if template.name != 'index' and section.settings.show_bundle_card %}
             <!-- Bundle Upsell Card (Reference: demo-product.html) -->
             {%- assign bundle_target_url = section.settings.bundle_page_url | default: '/pages/build-a-bundle' -%}
             <a href="{{ bundle_target_url }}" class="breakdown-item bundle-upsell-card" style="text-decoration: none; color: inherit; cursor: pointer; background: linear-gradient(135deg, #FAEDCD 0%, #E8EAE6 100%); border: 2px solid var(--primary-accent); display: flex; flex-direction: column;">
@@ -304,14 +303,13 @@
                 {% endif %}
               </div>
               <div class="breakdown-item-info">
-                <span class="badge badge-pdf" style="align-self: flex-start;">Instant PDF Download</span>
                 <div class="breakdown-item-title">{{ block.settings.title | default: "Premium Productivity Guide" }}</div>
                 <div class="breakdown-item-desc">{{ block.settings.description | default: "Step-by-step frameworks with printable habit trackers, productivity templates, and implementation guides." }}</div>
               </div>
             </div>
           {% endfor %}
 
-          {% if template.name == 'index' or section.settings.show_bundle_card %}
+          {% if template.name != 'index' and section.settings.show_bundle_card %}
             <!-- Bundle Upsell Card (Reference: demo-product.html) -->
             {%- assign bundle_target_url = section.settings.bundle_page_url | default: '/pages/build-a-bundle' -%}
             <a href="{{ bundle_target_url }}" class="breakdown-item bundle-upsell-card" style="text-decoration: none; color: inherit; cursor: pointer; background: linear-gradient(135deg, #FAEDCD 0%, #E8EAE6 100%); border: 2px solid var(--primary-accent); display: flex; flex-direction: column;">
