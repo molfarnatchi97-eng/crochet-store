@@ -119,7 +119,7 @@
       <div class="container">
         <div class="home-trust-grid">
           <div class="home-trust-item">Instant PDF delivery</div>
-          <div class="home-trust-item">Secure checkout with Stripe and PayPal</div>
+          <div class="home-trust-item">Secure checkout</div>
           <div class="home-trust-item">Lifetime access to your downloads</div>
         </div>
       </div>
@@ -338,6 +338,14 @@
           </div>
         {% endif %}
       </div>
+
+      {%- if template.name == 'index' -%}
+        <div style="text-align: center; margin-top: 36px;">
+          <a href="{{ routes.all_products_collection_url | default: '/collections/all' }}" class="btn home-hero-primary-btn">
+            View all guides
+          </a>
+        </div>
+      {%- endif -%}
     </div>
   </section>
 
@@ -383,7 +391,7 @@
             <details class="home-faq-item">
               <summary>How do I receive my guides?</summary>
               <div class="home-faq-answer">
-                Your PDF files are delivered instantly on the order confirmation screen and sent to your email address via Filemonk right after checkout.
+                Your PDF files are available to download instantly on the order confirmation page and are also sent to your email right after checkout.
               </div>
             </details>
             <details class="home-faq-item">
